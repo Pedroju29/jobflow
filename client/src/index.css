@@ -1,0 +1,87 @@
+
+@import "tailwindcss";
+
+/* JobFlow design system */
+@theme {
+  /* Brand colours */
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-light: #eef2ff;
+
+  /* Neutral colours */
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+
+  /* Text colours */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+
+  /* Semantic colours */
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #dc2626;
+  --color-info: #2563eb;
+
+  /* Application statuses */
+  --color-status-saved: #475569;
+  --color-status-saved-bg: #f1f5f9;
+
+  --color-status-applied: #1d4ed8;
+  --color-status-applied-bg: #dbeafe;
+
+  --color-status-interview: #92400e;
+  --color-status-interview-bg: #fef3c7;
+
+  --color-status-offer: #166534;
+  --color-status-offer-bg: #dcfce7;
+
+  --color-status-rejected: #991b1b;
+  --color-status-rejected-bg: #fee2e2;
+
+  --color-status-withdrawn: #6b21a8;
+  --color-status-withdrawn-bg: #f3e8ff;
+
+  /* Typography */
+  --font-sans: "Inter Variable", ui-sans-serif,
+    system-ui, sans-serif;
+
+  /* Border radius */
+  --radius-card: 0.75rem;
+  --radius-button: 0.5rem;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgb(15 23 42 / 0.08);
+}
+
+/* Global base styles */
+@layer base {
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-text-primary antialiased;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  ::selection {
+    @apply bg-primary-light text-primary-hover;
+  }
+}
