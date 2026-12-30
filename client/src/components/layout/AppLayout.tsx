@@ -1,7 +1,8 @@
 
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 
+import PageLoader from '../ui/PageLoader'
 import Sidebar from './Sidebar'
 import Header from './Header'
 import MobileSidebar from './MobileSidebar'
@@ -54,7 +55,9 @@ function AppLayout() {
         />
 
         <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
-          <Outlet />
+          <Suspense fallback={<PageLoader />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>

@@ -1,0 +1,301 @@
+
+import type { JobApplication } from '../types/application'
+
+type MockApplicationInput = Pick<
+  JobApplication,
+  | 'id'
+  | 'company'
+  | 'jobTitle'
+  | 'location'
+  | 'status'
+  | 'salaryMin'
+  | 'salaryMax'
+  | 'appliedAt'
+> & Partial<
+  Pick<
+    JobApplication,
+    | 'employmentType'
+    | 'workArrangement'
+    | 'notes'
+    | 'createdAt'
+    | 'updatedAt'
+  >
+>
+
+function createMockApplication(
+  input: MockApplicationInput,
+): JobApplication {
+  const createdAt =
+    input.createdAt ??
+    input.appliedAt ??
+    '2026-12-30T09:00:00.000Z'
+
+  return {
+    employmentType: 'full-time',
+    workArrangement: 'hybrid',
+    currency: 'GBP',
+    jobUrl: null,
+    notes: '',
+    ...input,
+    createdAt,
+    updatedAt: input.updatedAt ?? createdAt,
+  }
+}
+
+export const MOCK_APPLICATIONS: JobApplication[] = [
+  createMockApplication({
+    id: 'app-001',
+    company: 'Clyde Digital',
+    jobTitle: 'Junior React Developer',
+    location: 'Glasgow, UK',
+    status: 'interview',
+    salaryMin: 28000,
+    salaryMax: 34000,
+    appliedAt: '2026-12-28T09:00:00.000Z',
+    notes: 'Prepare React and TypeScript interview questions.',
+  }),
+  createMockApplication({
+    id: 'app-002',
+    company: 'Northstar Software',
+    jobTitle: 'Frontend Developer',
+    location: 'Edinburgh, UK',
+    status: 'applied',
+    salaryMin: 30000,
+    salaryMax: 38000,
+    appliedAt: '2026-12-30T10:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-003',
+    company: 'Pixelbridge Labs',
+    jobTitle: 'Junior Software Developer',
+    location: 'Manchester, UK',
+    status: 'offer',
+    salaryMin: 28000,
+    salaryMax: 32000,
+    appliedAt: '2026-12-15T10:00:00.000Z',
+    updatedAt: '2026-12-29T14:00:00.000Z',
+    notes: 'Review the offer and employment benefits.',
+  }),
+  createMockApplication({
+    id: 'app-004',
+    company: 'Oakfield Technologies',
+    jobTitle: 'Junior Web Developer',
+    location: 'Glasgow, UK',
+    status: 'saved',
+    salaryMin: 26000,
+    salaryMax: 30000,
+    appliedAt: null,
+  }),
+  createMockApplication({
+    id: 'app-005',
+    company: 'Vertex Cloud',
+    jobTitle: 'React Developer',
+    location: 'London, UK',
+    status: 'interview',
+    salaryMin: 35000,
+    salaryMax: 42000,
+    workArrangement: 'remote',
+    appliedAt: '2026-12-24T11:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-006',
+    company: 'Brightstack Solutions',
+    jobTitle: 'Graduate Software Engineer',
+    location: 'Bristol, UK',
+    status: 'applied',
+    salaryMin: 28000,
+    salaryMax: 35000,
+    appliedAt: '2026-12-29T09:30:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-007',
+    company: 'Harbour Interactive',
+    jobTitle: 'Frontend Engineer',
+    location: 'Liverpool, UK',
+    status: 'rejected',
+    salaryMin: 32000,
+    salaryMax: 40000,
+    appliedAt: '2026-12-10T10:00:00.000Z',
+    updatedAt: '2026-12-18T10:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-008',
+    company: 'Codehaven Studio',
+    jobTitle: 'Junior Full Stack Developer',
+    location: 'Glasgow, UK',
+    status: 'applied',
+    salaryMin: 28000,
+    salaryMax: 36000,
+    appliedAt: '2026-12-28T14:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-009',
+    company: 'Silverline Digital',
+    jobTitle: 'Web Application Developer',
+    location: 'Leeds, UK',
+    status: 'saved',
+    salaryMin: null,
+    salaryMax: null,
+    appliedAt: null,
+  }),
+  createMockApplication({
+    id: 'app-010',
+    company: 'Summit Web Systems',
+    jobTitle: 'Junior Frontend Developer',
+    location: 'Edinburgh, UK',
+    status: 'interview',
+    salaryMin: 27000,
+    salaryMax: 33000,
+    appliedAt: '2026-12-22T09:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-011',
+    company: 'Bluefern Software',
+    jobTitle: 'React Developer',
+    location: 'Remote, UK',
+    status: 'applied',
+    salaryMin: 30000,
+    salaryMax: 40000,
+    workArrangement: 'remote',
+    appliedAt: '2026-12-27T11:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-012',
+    company: 'Riverstone Tech',
+    jobTitle: 'Graduate Developer',
+    location: 'Newcastle, UK',
+    status: 'rejected',
+    salaryMin: 25000,
+    salaryMax: 30000,
+    appliedAt: '2026-12-08T09:00:00.000Z',
+    updatedAt: '2026-12-17T09:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-013',
+    company: 'Cloudcrest Digital',
+    jobTitle: 'Frontend Developer',
+    location: 'London, UK',
+    status: 'saved',
+    salaryMin: 35000,
+    salaryMax: 45000,
+    appliedAt: null,
+  }),
+  createMockApplication({
+    id: 'app-014',
+    company: 'Pinewood Systems',
+    jobTitle: 'Junior Software Engineer',
+    location: 'Glasgow, UK',
+    status: 'offer',
+    salaryMin: 29000,
+    salaryMax: 33000,
+    appliedAt: '2026-12-12T10:00:00.000Z',
+    updatedAt: '2026-12-28T15:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-015',
+    company: 'Nova Interface',
+    jobTitle: 'UI Developer',
+    location: 'Manchester, UK',
+    status: 'interview',
+    salaryMin: 28000,
+    salaryMax: 35000,
+    appliedAt: '2026-12-23T13:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-016',
+    company: 'Greenlight Applications',
+    jobTitle: 'Junior React Developer',
+    location: 'Birmingham, UK',
+    status: 'applied',
+    salaryMin: 27000,
+    salaryMax: 34000,
+    appliedAt: '2026-12-26T10:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-017',
+    company: 'Westend Software',
+    jobTitle: 'Web Developer',
+    location: 'Glasgow, UK',
+    status: 'rejected',
+    salaryMin: 26000,
+    salaryMax: 32000,
+    appliedAt: '2026-12-11T09:00:00.000Z',
+    updatedAt: '2026-12-20T09:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-018',
+    company: 'Redwood Interactive',
+    jobTitle: 'Frontend Developer Intern',
+    location: 'Edinburgh, UK',
+    status: 'saved',
+    employmentType: 'internship',
+    salaryMin: null,
+    salaryMax: null,
+    appliedAt: null,
+  }),
+  createMockApplication({
+    id: 'app-019',
+    company: 'Atlas Web Technologies',
+    jobTitle: 'Junior TypeScript Developer',
+    location: 'Remote, UK',
+    status: 'applied',
+    workArrangement: 'remote',
+    salaryMin: 30000,
+    salaryMax: 36000,
+    appliedAt: '2026-12-29T14:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-020',
+    company: 'Stonebridge Digital',
+    jobTitle: 'Graduate Frontend Engineer',
+    location: 'Glasgow, UK',
+    status: 'interview',
+    salaryMin: 28000,
+    salaryMax: 34000,
+    appliedAt: '2026-12-21T09:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-021',
+    company: 'Horizon Software Group',
+    jobTitle: 'Junior Developer',
+    location: 'Bristol, UK',
+    status: 'rejected',
+    salaryMin: 27000,
+    salaryMax: 32000,
+    appliedAt: '2026-12-09T10:00:00.000Z',
+    updatedAt: '2026-12-19T10:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-022',
+    company: 'Meridian Codeworks',
+    jobTitle: 'React Developer',
+    location: 'London, UK',
+    status: 'withdrawn',
+    salaryMin: 32000,
+    salaryMax: 40000,
+    appliedAt: '2026-12-14T11:00:00.000Z',
+    updatedAt: '2026-12-21T11:00:00.000Z',
+    notes: 'Role no longer matches career objectives.',
+  }),
+  createMockApplication({
+    id: 'app-023',
+    company: 'Copperleaf Technologies',
+    jobTitle: 'Junior Full Stack Engineer',
+    location: 'Glasgow, UK',
+    status: 'applied',
+    salaryMin: 29000,
+    salaryMax: 36000,
+    appliedAt: '2026-12-30T11:00:00.000Z',
+  }),
+  createMockApplication({
+    id: 'app-024',
+    company: 'Eastpoint Digital',
+    jobTitle: 'Junior Web Developer',
+    location: 'Dundee, UK',
+    status: 'rejected',
+    salaryMin: 25000,
+    salaryMax: 30000,
+    appliedAt: '2026-12-07T09:00:00.000Z',
+    updatedAt: '2026-12-16T09:00:00.000Z',
+  }),
+]
